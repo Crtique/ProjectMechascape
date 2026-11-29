@@ -4,7 +4,7 @@ public class DestroyableCrate : MonoBehaviour
 {
     [Header("Item Drops")]
     [SerializeField] private GameObject[] pickUpDrops;
-    private readonly float dropChance = 0.7f;
+    private readonly float dropChance = 0.5f;
 
     private PlayerController pc;
 
@@ -20,10 +20,12 @@ public class DestroyableCrate : MonoBehaviour
             pc.GroundSlammingDamage(10);
             DestroyCrate();
         }
+    }
 
-        else if (collision.gameObject.CompareTag("Bullet"))
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Bullet"))
         {
-            //DestroyCrate();
             DestroyCrate();
             Destroy(collision.gameObject);
         }

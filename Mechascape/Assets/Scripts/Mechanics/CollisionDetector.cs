@@ -49,6 +49,7 @@ public class CollisionDetector : MonoBehaviour
         else if (gameObject.CompareTag("Player") && collision.CompareTag("Obstacle"))
         {
             hs.TakeDamage(damage);
+            Debug.Log("Spike hit");
         }
 
         #region ENEMY DAMAGE
