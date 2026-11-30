@@ -143,7 +143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentEnemyHealth: 0
-  maxEnemyHealth: 200
+  maxEnemyHealth: 50
   pickUpDrops:
   - {fileID: 8324784275907306418, guid: 19645dcc5a2139641be80f46777401f4, type: 3}
 --- !u!50 &424769874869381449

@@ -998,12 +998,24 @@ PrefabInstance:
       value: Claw (2)
       objectReference: {fileID: 0}
     - target: {fileID: 4242946966142382297, guid: 1a7543c527d5f9a498dce47f229e5424, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1.0278416
+      objectReference: {fileID: 0}
+    - target: {fileID: 4242946966142382297, guid: 1a7543c527d5f9a498dce47f229e5424, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.0354
+      objectReference: {fileID: 0}
+    - target: {fileID: 4242946966142382297, guid: 1a7543c527d5f9a498dce47f229e5424, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.0354
+      objectReference: {fileID: 0}
+    - target: {fileID: 4242946966142382297, guid: 1a7543c527d5f9a498dce47f229e5424, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.540001
+      value: 7.31
       objectReference: {fileID: 0}
     - target: {fileID: 4242946966142382297, guid: 1a7543c527d5f9a498dce47f229e5424, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.22500038
+      value: 1.91
       objectReference: {fileID: 0}
     - target: {fileID: 4242946966142382297, guid: 1a7543c527d5f9a498dce47f229e5424, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7314,6 +7326,10 @@ PrefabInstance:
     - target: {fileID: 4989627442755395426, guid: c53b13b7630c89747931eb03596fa219, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5267917936707512132, guid: c53b13b7630c89747931eb03596fa219, type: 3}
+      propertyPath: maxEnemyHealth
+      value: 50
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -47498,12 +47514,16 @@ PrefabInstance:
       value: Claw
       objectReference: {fileID: 0}
     - target: {fileID: 4242946966142382297, guid: 1a7543c527d5f9a498dce47f229e5424, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1.0326
+      objectReference: {fileID: 0}
+    - target: {fileID: 4242946966142382297, guid: 1a7543c527d5f9a498dce47f229e5424, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 43.21
+      value: 37.57
       objectReference: {fileID: 0}
     - target: {fileID: 4242946966142382297, guid: 1a7543c527d5f9a498dce47f229e5424, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.4850006
+      value: -0.8
       objectReference: {fileID: 0}
     - target: {fileID: 4242946966142382297, guid: 1a7543c527d5f9a498dce47f229e5424, type: 3}
       propertyPath: m_LocalPosition.z
