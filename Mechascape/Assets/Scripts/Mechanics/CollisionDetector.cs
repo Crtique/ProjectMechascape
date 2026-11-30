@@ -52,9 +52,13 @@ public class CollisionDetector : MonoBehaviour
             Debug.Log("Spike hit");
         }
 
+        else if (gameObject.CompareTag("Bullet") && collision.CompareTag("BulletObstruction"))
+        {
+            Destroy(this.gameObject);
+        }
         #region ENEMY DAMAGE
 
-        // Deal Damage to the Gunner enemy
+            // Deal Damage to the Gunner enemy
         else if (gameObject.CompareTag("RangedEnemy") && collision.CompareTag("Bullet") || collision.CompareTag("KickCollider"))
         {
             ehs.EnemyTakeDamage(damage);
