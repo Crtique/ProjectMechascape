@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1916393872402771524}
   - component: {fileID: 734124225070918187}
   - component: {fileID: -242231191387370971}
+  - component: {fileID: 1978477914636673432}
   m_Layer: 0
   m_Name: EnemyBullet
   m_TagString: Projectile
@@ -269,3 +270,15 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.49999997
+--- !u!114 &1978477914636673432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2161056918013633729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 549f6ca37fd349641b919fef21ad348c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

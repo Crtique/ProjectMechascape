@@ -6,7 +6,9 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private float speed = 3f;
     [SerializeField] private int startDirection = 1;
-    [SerializeField] private bool stayOnLedges = true;
+    [SerializeField] private bool stayOnLedges = true;      
+    [SerializeField] private LayerMask onGround;
+
     private int currentDirection;
     private float halfWidth;
     private float halfHeight;
@@ -61,13 +63,14 @@ public class EnemyMovement : MonoBehaviour
         if (rigidBody.linearVelocity.x > 0)
         {
             //Detects if the enemy is colliding with a wall. If so, switch directions
-            if (Physics2D.Raycast(transform.position, Vector2.right, halfWidth + 0.1f, LayerMask.GetMask("Ground")))
+            if (Physics2D.Raycast(transform.position, Vector2.right, halfWidth + 0.1f, onGround))
             {
                 currentDirection *= -1;
                 spriteRenderer.flipX = false;
             }
+
             //Detects if the enemy is on a ledge. If so, switch directions
-            else if (stayOnLedges && !Physics2D.Raycast(rightPos, Vector2.down, halfHeight + 0.1f, LayerMask.GetMask("Ground")))
+            else if (stayOnLedges && !Physics2D.Raycast(rightPos, Vector2.down, halfHeight + 0.1f, onGround))
             {
                 currentDirection *= -1;
                 spriteRenderer.flipX = false;
@@ -76,13 +79,14 @@ public class EnemyMovement : MonoBehaviour
         else if (rigidBody.linearVelocity.x < 0)
         {
             //Detects if the enemy is colliding with a wall. If so, switch directions
-            if (Physics2D.Raycast(transform.position, Vector2.left, halfWidth + 0.1f, LayerMask.GetMask("Ground")))
+            if (Physics2D.Raycast(transform.position, Vector2.left, halfWidth + 0.1f, onGround))
             {
                 currentDirection *= -1;
                 spriteRenderer.flipX = true;
             }
+
             //Detects if the enemy is on a ledge. If so, switch directions
-            else if (stayOnLedges && !Physics2D.Raycast(leftPos, Vector2.down, halfHeight + 0.1f, LayerMask.GetMask("Ground")))
+            else if (stayOnLedges && !Physics2D.Raycast(leftPos, Vector2.down, halfHeight + 0.1f, onGround))
             {
                 currentDirection *= -1;
                 spriteRenderer.flipX = true;
