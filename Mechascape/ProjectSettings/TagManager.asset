@@ -16,6 +16,7 @@ TagManager:
   - KickCollider
   - Obstacle
   - BulletObstruction
+  - Ground
   layers:
   - Default
   - TransparentFX
