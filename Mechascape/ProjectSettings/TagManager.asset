@@ -15,6 +15,7 @@ TagManager:
   - MeleeEnemy
   - KickCollider
   - Obstacle
+  - BulletObstruction
   layers:
   - Default
   - TransparentFX
