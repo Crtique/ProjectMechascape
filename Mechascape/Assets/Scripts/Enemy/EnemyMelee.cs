@@ -1,160 +1,206 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 
+/// <summary>
+/// This script handles all of the enemys animations and player targeting for attacking.
+/// We have animaiton events which are called inside of the enemys animator, these methods that are called are at the bottom of the script
+/// - Carl Robinson (CJ)
+/// </summary>
+/// 
 public class EnemyMelee : MonoBehaviour
 {
-    #region Public Variables
-    public Transform rayCast; // Position where the enemies detection ray starts
-    public LayerMask rayCastMask; // which layer to detect
-    public float rayCastLength; // how far the enemy can see the player
-    public float attackDistance; // Minimum distance required for attack
-    public float moveSpeed; // enemy move speed
-    public float tba; // Time Between Attacks
-    #endregion
+    [Header("Refrences")]
+    [SerializeField] private Rigidbody2D rb;                // Get the physics component of our enemy object
+    [SerializeField] private EnemyMovement enemyMovement;   // Grab our movment script for the enemy
+    [SerializeField] private Transform rayCast;             // Position where the enemies detection ray starts
 
-    #region Private Variables
-    private RaycastHit2D hitPlayer;
-    private GameObject target;
-    private Animator anim;
-    private float distance; // Stores distance between enemy and Player
-    private bool attack;
-    private bool inRange; // Checks if Player is in range
-    private bool cooldown = false; // Checks if the enemy is has attacked and is "cooling down"
-    private float intTimer;
-    #endregion
+    [Header("Detection Settings")]
+    [SerializeField] private LayerMask rayCastMask;         // which layer to detect
+    [SerializeField] private float rayCastLength;           // how far the enemy can see the player
+    [SerializeField] private float attackDistance;          // Minimum distance required for attack
 
-    [SerializeField] private HealthSystem hs;
-    private int damage = 10;
+    [Header("Combat Settings")]
+    [SerializeField] private float moveSpeed;               // enemy move speed
+    [SerializeField] private float attackCooldown;                     // Time Between Attacks
+    [SerializeField] private int damage = 10;               // variable for setting up damage
+
+
+    
+    private RaycastHit2D hitPlayer;         // Stores the last known location or position of the most recent raycast
+    private GameObject target;              // Holds the player object
+    private Animator anim;                  // Holds the enemys animator
+    private HealthSystem hs;                // Grab the player HealthSystem
+
+    private float distance;                 // Stores distance between enemy and Player
+    private float cooldownTimer;            // Stores the orignal attak cooldown
+
+    private bool isAttacking;               // Track whether the enemy is attacking or not
+    private bool canSeePlayer;              // Checks if we can see the player
+    private bool isOnCooldown;              // Checks if the enemy is has attacked and is "cooling down"
 
     void Awake()
     {
-        intTimer = tba; // Stores initial value of tba
+        // Stores initial value of tba
+        cooldownTimer = attackCooldown; 
+
+        // Get the animator that is attached to the enemy
         anim = GetComponent<Animator>();
+
+        // Find the HealthSystem in the scene
         hs = FindFirstObjectByType<HealthSystem>();
+
+        // Auto assignments
+        rb.GetComponent<Rigidbody2D>();
+        enemyMovement = GetComponent<EnemyMovement>();
     }
     
     void Update()
     {
-        if(inRange)
-        {
-            hitPlayer = Physics2D.Raycast(rayCast.position, Vector2.left, rayCastLength, rayCastMask);
-            RaycastDebugger();
+        // If we have no player to interact with
+        if (target == null) return;
 
-            //When the enemy detects the Player
-            if (hitPlayer.collider != null && hitPlayer.collider.CompareTag("Player"))
+        // Check for it the enemy is able to see the player or not
+        canSeePlayer = CanSeePlayer();
+
+        if (!canSeePlayer)
+        {
+            anim.SetBool("canWalk", false);
+            return;
+        }
+
+        // Update the distance from the enemy to the player
+        distance = Vector2.Distance(transform.position, target.transform.position);
+
+        // Update the attack cooldown once it is active or is active
+        UpdateCooldown();
+
+        if (distance > attackDistance)
+        {
+            // Player is far away to attack
+            anim.SetBool("canWalk", true);
+
+            // Cancle the attack if the player moves out of range
+            if (isAttacking)
             {
-                EnemyLogic();
-            }
-            else
-            {
-                inRange = false;
+                isAttacking = false;
+                anim.SetBool("Attack", false);
             }
         }
         else
         {
-            anim.SetBool("canWalk", true);
-            if (attack || cooldown)
+            // Player is close to the enemy to attack
+            anim.SetBool("canWalk", false);
+
+            if (!isAttacking && !isOnCooldown)
             {
-                StopAttack();
+                Attack();
             }
         }
+    }
+
+    private void FixedUpdate()
+    {
+        if (target == null || !canSeePlayer || distance <= attackDistance)
+        {
+            StopMoving();
+            return;
+        }
+
+        ChaseThePlayer();
     }
 
     void OnTriggerEnter2D(Collider2D trig)
     {
-        if (trig.CompareTag("Player"))
-        {
-            target = trig.gameObject;
-            inRange = true;
-        }
+        if (!trig.CompareTag("Player")) return;
+
+        target = trig.gameObject;
+
+        // Disable the enemy movement
+        enemyMovement.canMove = false;
     }
-
-    void RaycastDebugger()
+    private void OnTriggerExit2D(Collider2D trig)
     {
-        if(distance > attackDistance)
-        {
-            Debug.DrawRay(rayCast.position, Vector2.left * rayCastLength, Color.red);
-        }
-        else if(attackDistance > distance)
-        {
-            Debug.DrawRay(rayCast.position, Vector2.left * rayCastLength, Color.green);
-        }
-    }
+        if (trig.gameObject != target) return;
 
-    void EnemyLogic()
-    {
-        distance = Vector2.Distance(transform.position, target.transform.position);
+        // clear the target and return to its movement/partoling state
+        target = null;
+        canSeePlayer = false;
 
-        if(distance > attackDistance)
-        {
-            Move();
-            if (attack || cooldown)
-            {
-                StopAttack();
-            }
-        }
-        else if(!cooldown)
-        {
-            Attack();
-        }
-        else
-        {
-            Debug.Log("Col");
-            anim.SetBool("Attack", false);
-            Cooldown();
-        }
-    }
+        isAttacking = false;
+        isOnCooldown = false;
+        cooldownTimer = 0f;
 
-    void Move()
-    {
-        Debug.Log("Moving");
+        anim.SetBool("Attack", false);
         anim.SetBool("canWalk", true);
-        if(!anim.GetCurrentAnimatorStateInfo(0).IsName("Claw Attack"))
-        { 
-           Vector2 targetPosition = new Vector2(target.transform.position.x, transform.position.y);
-           transform.position = Vector2.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
-        }
+
+        StopMoving();
+
+        enemyMovement.canMove = true;
     }
 
-    void Attack()
+    // ---- BOOLEAN METHOD FOR SEEING THE PLAYER ---- //
+    private bool CanSeePlayer()
     {
-        Debug.Log("Attack");
-        tba = intTimer; // Resets tba when the Player enters range
-        attack = true; // Checks if the enemy is still capable of attacking
+        Vector2 direction = (target.transform.position - rayCast.position).normalized;
+
+        RaycastHit2D hit = Physics2D.Raycast(rayCast.position, direction, rayCastLength, rayCastMask);
+
+        return hit.collider != null && hit.collider.CompareTag("Player");
+    }
+
+    // ---- METHOD TO CHASE THE PLAYER ---- //
+    private void ChaseThePlayer()
+    {
+        float direction = Mathf.Sign(target.transform.position.x - transform.position.x);
+
+        // Move us horizontally using the Rigidbody2D
+        rb.linearVelocity = new Vector2(direction * moveSpeed, rb.linearVelocity.y);
+
+        // Face the player
+        enemyMovement.FacingDirection((int)direction);
+    }
+
+    // ---- METHOD THAT STOPS US FROM MOVING WHEN WE ARE ATTACKING ---- //
+    private void StopMoving()
+    {
+        rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+    }
+    
+    // Method that handles all of the attack animation
+    private void Attack()
+    {
+        isAttacking = true; // Checks if the enemy is still capable of attacking
 
         anim.SetBool("canWalk", false);
         anim.SetBool("Attack", true);
     }
 
-    void Cooldown()
+    // Update the cooldown
+    private void UpdateCooldown()
     {
-        tba -= Time.deltaTime;
+        if (!isOnCooldown) return;
+        cooldownTimer -= Time.deltaTime;
 
-        if (tba <= 0)
+        if (cooldownTimer <= 0f)
         {
-            attack = false;
-            cooldown = false;
-            tba = intTimer;
-            anim.SetBool("Attack", false);
+            isOnCooldown = false;
+            cooldownTimer = 0f;
         }
     }
 
-    void StopAttack()
+    // Called by an anmiation event at the end of the attack
+    public void TriggerCooling()
     {
-        Debug.Log("Stop");
-        cooldown = false;
-        attack = false;
+        if (!isAttacking) return;
+
+        isAttacking = false;
+        isOnCooldown = true;
+        cooldownTimer = attackCooldown;
+
         anim.SetBool("Attack", false);
     }
 
-    public void TriggerCooling()
-    {
-        cooldown = true;
-    }
-
     // Called outside of this script inside of the claw enemies animator using and animation event
-    void DealDamage()
+    public void DealDamage()
     {
         if (hs == null || target == null) return;
 
