@@ -25,6 +25,7 @@ public class PistolShooting : MonoBehaviour
     [SerializeField] private float LastBulletShot;
 
     public Slider ammoSlider;
+    public Slider ammoReserveSlider;
 
 
     private void Awake()
@@ -33,6 +34,12 @@ public class PistolShooting : MonoBehaviour
         if (ammoBarObj != null)
         {
             ammoSlider = ammoBarObj.GetComponent<Slider>();
+        }
+
+        GameObject ammoResBarObj = GameObject.Find("AmmoReserve");
+        if (ammoResBarObj != null)
+        {
+            ammoReserveSlider = ammoResBarObj.GetComponent<Slider>();
         }
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -104,7 +111,6 @@ public class PistolShooting : MonoBehaviour
     public void UpdateAmmoReserve(int addAmmo)
     {
         ammoReserve = Mathf.Clamp(ammoReserve + addAmmo, 0, ammoMaxReserve);
-
     }
 
     // Update ammo UI (this is just a method to track how much we have visually)
@@ -113,6 +119,11 @@ public class PistolShooting : MonoBehaviour
         if(ammoSlider != null)
         {
             ammoSlider.value = currentAmmo;
+        }
+
+        if (ammoReserveSlider != null)
+        {
+            ammoReserveSlider.value = ammoReserve;
         }
     }
 }
