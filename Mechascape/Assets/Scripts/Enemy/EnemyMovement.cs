@@ -16,18 +16,19 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private Rigidbody2D rigidBody;           // Control the enemy physics
     [SerializeField] private SpriteRenderer spriteRenderer;   // Control enemies sprites
     [SerializeField] private Collider2D enemyCollider;        // Provide the enemys boundaries
+    [SerializeField] private Transform colliderPivot;         // Grab the pivot point of all colliders to flip them
     [SerializeField] private LayerMask onGround;              // Raycasts to check which layer we are on
 
     [Header("Enemy Movement Settings")]
     [SerializeField] private float speed = 3f;                // How fast the enemy can move
-    [SerializeField] private int startDirection = 1;          // Which direction the enemy can intially move
+    [SerializeField] private int startDirection = -1;         // Which direction the enemy can intially move
     [SerializeField] private bool stayOnLedges = true;        // Determines wheather the enemy turns around on at ledges
 
     [Header("Detection Settings")]
     [SerializeField] private float wallCheckDistance = 0.1f;  // Distance to a Wall, how far the ray can travel
     [SerializeField] private float ledgeCheckDistance = 0.2f; // Distance to a Ledge, how far the ray can travel
 
-    private int currentDirection;                             // The direction the enemy is currently moving
+    public int currentDirection;                              // The direction the enemy is currently moving
     public bool canMove = true;                               // Bool to check whether we can move or not
 
     private void Start()
@@ -135,5 +136,12 @@ public class EnemyMovement : MonoBehaviour
     {
         // Sprite assumtion that it will always be faceing right
         spriteRenderer.flipX = currentDirection > 0;
+
+        // Flipp the colliders positions using the pivot point
+        Vector3 scale = colliderPivot.localScale;
+
+        scale.x = currentDirection < 0 ? 1f : -1f;
+
+        colliderPivot.localScale = scale;
     }
 }

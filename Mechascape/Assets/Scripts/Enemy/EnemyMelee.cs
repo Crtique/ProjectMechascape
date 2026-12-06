@@ -49,7 +49,7 @@ public class EnemyMelee : MonoBehaviour
         hs = FindFirstObjectByType<HealthSystem>();
 
         // Auto assignments
-        rb.GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody2D>();
         enemyMovement = GetComponent<EnemyMovement>();
     }
     
@@ -99,7 +99,15 @@ public class EnemyMelee : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (target == null || !canSeePlayer || distance <= attackDistance)
+        if (target == null) return;
+
+        if (!canSeePlayer)
+        {
+            StopMoving();
+            return;
+        }
+
+        if (distance <= attackDistance)
         {
             StopMoving();
             return;
@@ -125,10 +133,12 @@ public class EnemyMelee : MonoBehaviour
         target = null;
         canSeePlayer = false;
 
+        // Reset State
         isAttacking = false;
         isOnCooldown = false;
         cooldownTimer = 0f;
 
+        // Animation Reset
         anim.SetBool("Attack", false);
         anim.SetBool("canWalk", true);
 
