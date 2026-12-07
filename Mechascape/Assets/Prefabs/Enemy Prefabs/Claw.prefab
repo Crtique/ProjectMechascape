@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 485364632739421968}
   - component: {fileID: 3760897199246232688}
+  - component: {fileID: 7225007425507341699}
   m_Layer: 0
   m_Name: Collider
   m_TagString: MeleeEnemy
@@ -78,6 +79,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.6373596, y: 1.9230518}
   m_EdgeRadius: 0
+--- !u!114 &7225007425507341699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1211342240389350166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc0bb3d91ddb7ca4994ef7e4a85f9295, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ps: {fileID: 0}
+  hs: {fileID: 0}
+  ehs: {fileID: 7471262803944469285}
 --- !u!1 &2579734528365646836
 GameObject:
   m_ObjectHideFlags: 0
@@ -88,7 +104,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8963528174718912696}
   - component: {fileID: 2243398232591716909}
-  - component: {fileID: 736432815537485763}
   m_Layer: 0
   m_Name: ClawSprite
   m_TagString: Untagged
@@ -166,21 +181,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &736432815537485763
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2579734528365646836}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc0bb3d91ddb7ca4994ef7e4a85f9295, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ps: {fileID: 0}
-  hs: {fileID: 0}
-  ehs: {fileID: 7471262803944469285}
 --- !u!1 &3400488293022597078
 GameObject:
   m_ObjectHideFlags: 0
