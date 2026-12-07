@@ -56,31 +56,44 @@ public class CollisionDetector : MonoBehaviour
         {
             Destroy(this.gameObject);
         }
+
         #region ENEMY DAMAGE
 
-            // Deal Damage to the Gunner enemy
-        else if (gameObject.CompareTag("RangedEnemy") && collision.CompareTag("Bullet") || collision.CompareTag("KickCollider"))
+        // Deal Damage to the Gunner enemy
+        if (gameObject.CompareTag("RangedEnemy") && collision.CompareTag("Bullet"))
         {
             ehs.EnemyTakeDamage(damage);
-            //Destroy(bullet);
+            Destroy(collision.gameObject);
             Debug.Log("RangedEnemy Took Damage!");
         }
+        // Kick Damage
+        else if (gameObject.CompareTag("RangedEnemy") && collision.CompareTag("KickCollider"))
+            ehs.EnemyTakeDamage(damage);
+
 
         // Deal Damage to the Turret Dog Enemy
-        else if (gameObject.CompareTag("TurrentEnemy") && collision.CompareTag("Bullet") || collision.CompareTag("KickCollider"))
+        if (gameObject.CompareTag("TurrentEnemy") && collision.CompareTag("Bullet"))
         {
             ehs.EnemyTakeDamage(damage);
             Destroy(collision.gameObject);
             Debug.Log("Turret Took Damage!");
         }
+        // Kick Damage
+        else if (gameObject.CompareTag("TurrentEnemy") && collision.CompareTag("KickCollider"))
+            ehs.EnemyTakeDamage(damage);
+
 
         // Deals Damage to the Claw enemy
-        else if (gameObject.CompareTag("MeleeEnemy") && collision.CompareTag("Bullet") || collision.CompareTag("KickCollider"))
+        if (gameObject.CompareTag("MeleeEnemy") && collision.CompareTag("Bullet"))
         {
             ehs.EnemyTakeDamage(damage);
             Destroy(collision.gameObject);
             Debug.Log("MeleeEnemy Took Damage!");
         }
+        // Kick Damage
+        else if (gameObject.CompareTag("MeleeEnemy") && collision.CompareTag("KickCollider"))
+            ehs.EnemyTakeDamage(damage);
+
         #endregion
     }
 }
