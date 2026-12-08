@@ -109,8 +109,10 @@ public class PlayerController : MonoBehaviour
     private bool IsGrounded()
     {
         anim.SetBool("onGround", true);
-
+        
         float radius = 0.2f;
+
+        //anim.SetBool("canSlam", false);
 
         return Physics2D.OverlapCircle(groundCheck.position, radius, groundMask);
     }
@@ -135,6 +137,10 @@ public class PlayerController : MonoBehaviour
         if (Input.GetButtonDown("Jump") && IsGrounded())
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpHeight);
+        }
+        else if(!IsGrounded())
+        {
+            anim.SetBool("onGround", false);
         }
         #endregion 
 
@@ -228,6 +234,7 @@ public class PlayerController : MonoBehaviour
     // Groundslamming Coroutine
     private IEnumerator GroundSlamming()
     {
+        anim.SetBool("canSlam", true);
         canGroundSlam = false;
         isGroundSlamming = true;
         hasDealtGroundSlamDamage = false;

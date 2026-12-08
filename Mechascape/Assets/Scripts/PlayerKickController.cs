@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerKickController : MonoBehaviour
 {
     [SerializeField] private Collider2D kickCollider;
+    private Animator anim;
 
     private readonly float kickCoolDown = 0.5f;
     private readonly float kickDuration = 0.3f;
@@ -14,6 +15,7 @@ public class PlayerKickController : MonoBehaviour
     private void Start()
     {
         kickCollider.enabled = false;
+        anim = GetComponent<Animator> ();
     }
     private void Update()
     {
@@ -25,6 +27,7 @@ public class PlayerKickController : MonoBehaviour
 
     private IEnumerator PerformKick()
     {
+        anim.SetTrigger("Kick");
         isKicking = true;
 
         kickCollider.enabled = true;
