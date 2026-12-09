@@ -4,9 +4,6 @@ using UnityEngine.UI;
 
 public class PistolShooting : MonoBehaviour
 {
-    [Header("Weapon Knockback Refrance")]
-    [SerializeField] private WeaponKnockback wkb;
-
     [Header("Weapon Shooting Settings")]
     [SerializeField] private Transform gun;
     [SerializeField] private Transform shootPoint;
@@ -16,6 +13,7 @@ public class PistolShooting : MonoBehaviour
     [SerializeField] private int currentAmmo;
     [SerializeField] private int ammoReserve = 25;
     [SerializeField] private int ammoMaxReserve = 50;
+    [SerializeField] private int currentAmmoReserve;
 
     [Header("Bullet Fire Settings")]
     [SerializeField] private GameObject bullet;
@@ -46,6 +44,7 @@ public class PistolShooting : MonoBehaviour
     void Start()
     {
         currentAmmo = maxAmmo;
+        currentAmmoReserve = ammoReserve;
         UpdateAmmoUI();
     }
 
@@ -69,8 +68,7 @@ public class PistolShooting : MonoBehaviour
         // Reload
         else if (Input.GetKeyDown(KeyCode.R))
         {
-            Reload();
-            UpdateAmmoUI();
+            Reload();  
         }
     }
 
@@ -84,9 +82,6 @@ public class PistolShooting : MonoBehaviour
 
         bulletInst.GetComponent<Rigidbody2D>().AddForce(bulletInst.transform.right * bulletSpeed);
         Destroy(bulletInst, 3);
-
-        wkb.ApplyKnockbackForce();
-
     }
     
     // Method to Reload our gun
@@ -103,6 +98,7 @@ public class PistolShooting : MonoBehaviour
             // Actually Move the Ammo over to our currentAmmo
             currentAmmo += transferBullets;
             ammoReserve -= transferBullets;
+            UpdateAmmoUI();
         }
     }
 
@@ -123,7 +119,7 @@ public class PistolShooting : MonoBehaviour
 
         if (ammoReserveSlider != null)
         {
-            ammoReserveSlider.value = ammoReserve;
+            ammoReserveSlider.value = currentAmmoReserve;
         }
     }
 }
