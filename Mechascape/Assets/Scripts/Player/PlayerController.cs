@@ -108,11 +108,7 @@ public class PlayerController : MonoBehaviour
 
     private bool IsGrounded()
     {
-        anim.SetBool("onGround", true);
-        
         float radius = 0.2f;
-
-        //anim.SetBool("canSlam", false);
 
         return Physics2D.OverlapCircle(groundCheck.position, radius, groundMask);
     }
@@ -136,11 +132,14 @@ public class PlayerController : MonoBehaviour
         // If pressing space do a small jump
         if (Input.GetButtonDown("Jump") && IsGrounded())
         {
+            anim.SetBool("onGround", false);
+            anim.SetBool("canSlam", true);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpHeight);
         }
-        else if(!IsGrounded())
+        else
         {
-            anim.SetBool("onGround", false);
+            anim.SetBool("canSlam", false);
+            anim.SetBool("onGround", true);
         }
         #endregion 
 
