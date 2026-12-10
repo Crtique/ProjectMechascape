@@ -45,6 +45,11 @@ public class PistolShooting : MonoBehaviour
     {
         currentAmmo = maxAmmo;
         currentAmmoReserve = ammoReserve;
+
+        // Set Maxium Values to our Sliders
+        ammoSlider.maxValue = maxAmmo;
+        ammoReserveSlider.maxValue = ammoMaxReserve;
+
         UpdateAmmoUI();
     }
 
@@ -87,17 +92,18 @@ public class PistolShooting : MonoBehaviour
     // Method to Reload our gun
     void Reload()
     {
-        if (currentAmmo < maxAmmo && ammoReserve > 0)
+        if (currentAmmo < maxAmmo && currentAmmoReserve > 0)
         {
             // Calculate how much ammo we need
             int bulletsNeed = maxAmmo - currentAmmo;
 
             // Check how many we can actually Move over from our reserve
-            int transferBullets = Mathf.Min(bulletsNeed, ammoReserve);
+            int transferBullets = Mathf.Min(bulletsNeed, currentAmmoReserve);
 
             // Actually Move the Ammo over to our currentAmmo
             currentAmmo += transferBullets;
-            ammoReserve -= transferBullets;
+            currentAmmoReserve -= transferBullets;
+
             UpdateAmmoUI();
         }
     }
@@ -106,7 +112,9 @@ public class PistolShooting : MonoBehaviour
     // We need a UI asset for the ammo reserve
     public void UpdateAmmoReserve(int addAmmo)
     {
-        ammoReserve = Mathf.Clamp(ammoReserve + addAmmo, 0, ammoMaxReserve);
+        currentAmmoReserve = Mathf.Clamp(currentAmmoReserve + addAmmo, 0, ammoMaxReserve);
+
+        UpdateAmmoUI();
     }
 
     // Update ammo UI (this is just a method to track how much we have visually)

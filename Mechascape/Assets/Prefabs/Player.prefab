@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3047292261490465532}
   - component: {fileID: 8875349574740070025}
-  - component: {fileID: 2111140965145732855}
   m_Layer: 0
   m_Name: WeaponParent
   m_TagString: Untagged
@@ -46,21 +45,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 275f4aa3d03ae0140b9d1e67cd737575, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2111140965145732855
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2349873386439497518}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 239c48e113d2c5249ba1e14294b88700, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rb: {fileID: 7860505530606999197}
-  knockbackForce: 6
-  knockbackDuration: 0.2
 --- !u!1 &3044298557522698841
 GameObject:
   m_ObjectHideFlags: 0
@@ -271,19 +255,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ad6430c3f3395a40aa6ab758c9fae3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  wkb: {fileID: 2111140965145732855}
   gun: {fileID: 7463348911728789649}
   shootPoint: {fileID: 8472718645907600765}
   maxAmmo: 10
   currentAmmo: 0
   ammoReserve: 25
   ammoMaxReserve: 50
+  currentAmmoReserve: 0
   bullet: {fileID: 3369974331148047224, guid: b190eff4032582c4593b6b2650255d64, type: 3}
   bulletSpeed: 2000
   tr: {fileID: 1070666636943757053, guid: b190eff4032582c4593b6b2650255d64, type: 3}
   bulletDelay: 2
   LastBulletShot: 0
   ammoSlider: {fileID: 0}
+  ammoReserveSlider: {fileID: 0}
 --- !u!1 &8498734755136646993
 GameObject:
   m_ObjectHideFlags: 0
@@ -674,7 +659,7 @@ MonoBehaviour:
   groundCheck: {fileID: 9149268171986801811}
   tr: {fileID: 5198335176442648685}
   playerSprite: {fileID: 5617243384422110796}
-  wkb: {fileID: 2111140965145732855}
+  wkb: {fileID: 0}
   healthSystem: {fileID: 0}
 --- !u!114 &194287107154409453
 MonoBehaviour:
@@ -690,6 +675,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   currentHealth: 0
+  deathScreen: {fileID: 0}
   healthSlider: {fileID: 0}
 --- !u!114 &4742564396360317417
 MonoBehaviour:

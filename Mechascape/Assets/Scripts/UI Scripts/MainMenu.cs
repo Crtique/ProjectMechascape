@@ -4,6 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
+    [Header("Configuration")]
+    [SerializeField] private string sceneToLoad;
+
     // Start Game
     public void PlayGame()
     {
@@ -15,6 +18,11 @@ public class MainMenu : MonoBehaviour
     {
         Debug.Log("Game Quit");
         Application.Quit();
+    }
+
+    public void QuitToTitle()
+    {
+        SceneManager.LoadScene(sceneToLoad);
     }
 
     // Load the next scene of the game once you press the start button
