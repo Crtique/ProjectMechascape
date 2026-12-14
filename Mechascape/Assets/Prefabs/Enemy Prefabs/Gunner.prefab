@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5267917936707512132}
   - component: {fileID: 424769874869381449}
   - component: {fileID: 6326953901629845449}
+  - component: {fileID: 2164881377639149023}
   m_Layer: 0
   m_Name: Gunner
   m_TagString: RangedEnemy
@@ -83,7 +84,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9d751aa47466406438622dd8cbea99de, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -219,6 +220,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.0826454, y: 4.096}
   m_EdgeRadius: 0
+--- !u!114 &2164881377639149023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2179707106541116796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dba46943d481c984d8818b9d7e30b86b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashTime: 0.25
 --- !u!1 &2661581965572158316
 GameObject:
   m_ObjectHideFlags: 0
@@ -356,7 +371,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9d751aa47466406438622dd8cbea99de, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

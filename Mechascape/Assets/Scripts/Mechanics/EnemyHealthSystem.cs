@@ -9,11 +9,13 @@ public class EnemyHealthSystem : MonoBehaviour
     [Header("Item Drops")]
     [SerializeField] private GameObject[] pickUpDrops;  // Array for Pickups
     private readonly float dropChance = 0.7f;           // Drop percentage
+    private DamageFlash damageFlash;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentEnemyHealth = maxEnemyHealth;
+        damageFlash = GetComponent<DamageFlash>();
     }
 
     public void EnemyTakeDamage(float amount)
@@ -27,6 +29,8 @@ public class EnemyHealthSystem : MonoBehaviour
             Destroy(gameObject);
             Debug.Log("Dead");
         }
+
+        damageFlash.CallDamageFlash();
     }
 
     void DropPickUps()

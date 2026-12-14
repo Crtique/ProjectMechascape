@@ -11,11 +11,14 @@ public class HealthSystem : MonoBehaviour
 
     [SerializeField] private Canvas deathScreen;
 
+    private DamageFlash damageFlash;
+
     public Slider healthSlider;
 
     private void Awake()
     {
         anim = GetComponent<Animator>();
+        damageFlash = GetComponent<DamageFlash>();
 
         GameObject healthBarObj = GameObject.Find("HealthBar");
         if (healthBarObj != null)
@@ -47,7 +50,9 @@ public class HealthSystem : MonoBehaviour
                 Destroy(this.gameObject, 3f);
             }
             Debug.Log("Dead");
-        } 
+        }
+
+        damageFlash.CallDamageFlash();
     }
 
     public void Heal(float amount)
