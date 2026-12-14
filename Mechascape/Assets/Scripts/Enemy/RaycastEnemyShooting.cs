@@ -28,6 +28,7 @@ public class RaycastEnemyShooting : MonoBehaviour
         if (player != null)
         {
             playerTarget = player.transform;
+            Debug.Log($"targetOnAwake:{playerTarget.name}", playerTarget);
         }
     }
 
@@ -41,6 +42,7 @@ public class RaycastEnemyShooting : MonoBehaviour
     void DetectPlayer()
     {
         if (playerTarget == null) return;
+        Debug.Log($"aimingAt:{playerTarget.name}{playerTarget.position}", playerTarget);
         
         // Calculate the direction to our player character
         Vector2 direction = (playerTarget.position - shootPoint.position).normalized;
@@ -75,10 +77,15 @@ public class RaycastEnemyShooting : MonoBehaviour
         lr.enabled = true;
         lr.startWidth = lr.endWidth = 0.15f;
         float timer = 0f;
+        float lockTime = 0.15f;
 
         //Handles charge delay
         while (timer < chargeTime)
         {
+            if(timer < chargeTime - lockTime)
+            {
+                direction = ((Vector2)playerTarget.position - (Vector2)shootPoint.position).normalized;
+            }
             lr.SetPosition(0, shootPoint.position);
             lr.SetPosition(1, (Vector2)shootPoint.position + direction * range);
             timer += Time.deltaTime;
@@ -96,7 +103,7 @@ public class RaycastEnemyShooting : MonoBehaviour
         // apply visuals
         if (lr != null)
         {
-            StartCoroutine(RenderLaserTracer(hit.point));
+            StartCoroutine(RenderLaserTracer(endPoint));
         }
 
         nextFireTime = Time.time + fireRate;
